@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎖️ 23 февраля: 8 историй</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2b2b2b, #1e3a2b, #0a2f1f);
+            font-family: 'Arial', sans-serif;
+        }
+        .music-btn { 
+            position: fixed; 
+            top: max(16px, env(safe-area-inset-top));
+            right: max(16px, env(safe-area-inset-right));
+            width: 52px; height: 52px; border-radius: 30px; 
+            background: rgba(255,215,0,0.2); backdrop-filter: blur(15px); 
+            border: 2px solid #ffd700; color: #ffd700; font-size: 26px; 
+            display: flex; align-items: center; justify-content: center; 
+            z-index: 1000; cursor: pointer;
+        }
+        .wrapper { 
+            width: 100%; max-width: 480px; margin: 0 auto; 
+            padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)) 16px; 
+            min-height: 100vh; display: flex; align-items: center; 
+        }
+        .card { 
+            width: 100%; background: rgba(20,40,20,0.5); backdrop-filter: blur(20px); 
+            border-radius: 48px; padding: 28px 20px; 
+            border: 1px solid rgba(255,215,0,0.3); 
+            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.5);
+        }
+        .greeting { font-size: clamp(1.5rem,6vw,2rem); color: #ffd700; text-align: center; }
+        .holiday-name { font-size: clamp(2rem,8vw,2.8rem); color: #ffd700; text-align: center; font-weight: 900; }
+        .divider { height: 3px; background: linear-gradient(90deg, transparent, #ffd700, transparent); width: 70%; margin: 15px auto; }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .menu-card {
+            background: rgba(0,0,0,0.3);
+            border: 2px solid #ffd700;
+            border-radius: 30px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .menu-card:hover {
+            background: rgba(255,215,0,0.2);
+            transform: scale(1.02);
+        }
+        .menu-emoji { font-size: 3rem; }
+        .menu-title { color: #ffd700; font-size: 1.1rem; margin-top: 10px; }
+        .menu-desc { color: rgba(255,255,255,0.7); font-size: 0.8rem; margin-top: 5px; }
+        
+        .story-text {
+            font-size: 1.3rem;
+            color: white;
+            line-height: 1.6;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+            border-left: 5px solid #ffd700;
+            font-style: italic;
+        }
+        
+        .question-text { 
+            font-size: 1.6rem; color: #ffd700; text-align: center; 
+            background: rgba(0,20,0,0.6); border-radius: 40px; padding: 20px;
+            margin-bottom: 20px; border: 2px solid rgba(255,215,0,0.5);
+        }
+        
+        .options-container { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+        .option-card {
+            background: rgba(30,50,30,0.8); border: 2px solid #b8860b; border-radius: 60px;
+            padding: 18px 20px; color: #ffd700; font-size: 1.2rem; cursor: pointer;
+            transition: all 0.3s; text-align: center;
+        }
+        .option-card:hover {
+            background: #3a5a3a;
+            transform: translateX(10px);
+        }
+        
+        .action-button {
+            width: 100%; background: rgba(255,215,0,0.2);
+            border: 3px solid #ffd700; border-radius: 60px; padding: 18px;
+            color: #ffd700; font-size: 1.3rem; margin: 15px 0; cursor: pointer;
+            font-weight: 700; transition: all 0.3s;
+        }
+        .action-button:hover {
+            background: rgba(255,215,0,0.3);
+            transform: scale(1.02);
+        }
+        
+        .final-result { text-align: center; color: white; animation: fadeIn 0.8s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .final-emoji { font-size: 5rem; margin: 20px 0; filter: drop-shadow(0 0 20px #ffd700); }
+        .final-title { font-size: 2.5rem; font-weight: 900; margin: 15px 0; color: #ffd700; }
+        .final-desc { font-size: 1.2rem; margin: 20px 0; line-height: 1.6; }
+        
+        .quote {
+            font-size: 1.2rem;
+            color: #ffd700;
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            border-top: 2px solid #ffd700;
+            border-bottom: 2px solid #ffd700;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,215,0,0.3);
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .slider-fill {
+            height: 100%;
+            background: #ffd700;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .memory-card {
+            background: rgba(255,215,0,0.1);
+            border-radius: 30px;
+            padding: 25px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .memory-card:hover {
+            background: rgba(255,215,0,0.2);
+            transform: translateY(-5px);
+        }
+        
+        .progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #ffd700;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="music-btn" id="musicToggle">🔊</div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">
+    </audio>
+    
+    <div class="wrapper">
+        <div class="card" id="app">
+            <div class="greeting">🎖️ С 23 февраля!</div>
+            <div class="holiday-name">8 ИСТОРИЙ</div>
+            <div class="divider"></div>
+            <div id="content"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const music = document.getElementById('bgMusic');
+            const musicBtn = document.getElementById('musicToggle');
+            music.volume = 0.2;
+            musicBtn.onclick = () => {
+                if(music.paused) { music.play(); musicBtn.textContent = '🔊'; }
+                else { music.pause(); musicBtn.textContent = '🔇'; }
+            };
+
+            const content = document.getElementById('content');
+            
+            // ==================== МЕНЮ ====================
+            const formats = [
+                { 
+                    id: 'story', 
+                    emoji: '📖', 
+                    title: 'История героя',
+                    desc: 'Притча о настоящем мужчине'
+                },
+                { 
+                    id: 'test', 
+                    emoji: '❓', 
+                    title: 'Кто ты?',
+                    desc: 'Психологический тест'
+                },
+                { 
+                    id: 'prophecy', 
+                    emoji: '🔮', 
+                    title: 'Предсказание',
+                    desc: 'Что ждёт в этом году'
+                },
+                { 
+                    id: 'memory', 
+                    emoji: '💭', 
+                    title: 'Воспоминания',
+                    desc: 'Ностальгическое путешествие'
+                },
+                { 
+                    id: 'advice', 
+                    emoji: '💡', 
+                    title: 'Советы',
+                    desc: 'Мудрость поколений'
+                },
+                { 
+                    id: 'quiz', 
+                    emoji: '⭐', 
+                    title: 'Викторина',
+                    desc: 'Проверь знания'
+                },
+                { 
+                    id: 'character', 
+                    emoji: '🎭', 
+                    title: 'Твой образ',
+                    desc: 'Узнай свой типаж'
+                },
+                { 
+                    id: 'wish', 
+                    emoji: '✨', 
+                    title: 'Пожелание',
+                    desc: 'Персональное послание'
+                }
+            ];
+
+            // ==================== 1. ИСТОРИЯ ====================
+            function showStory() {
+                let story = `
+                    <div class="question-text">📖 Притча о настоящем мужчине</div>
+                    <div class="story-text">
+                        Один мальчик спросил у деда:<br><br>
+                        "Дедушка, а что значит быть настоящим мужчиной?"<br><br>
+                        Дед посмотрел на него и сказал:<br><br>
+                        "Вот представь: ты идёшь по лесу. Вдруг слышишь крик о помощи. 
+                        Ты можешь пробежать мимо, сказав, что это не твоё дело. 
+                        А можешь остановиться, помочь и, возможно, рискнуть собой.<br><br>
+                        Настоящий мужчина - это не тот, кто не боится. 
+                        Это тот, кто боится, но всё равно идёт и делает. 
+                        Это тот, кто берёт ответственность не только за себя, 
+                        но и за тех, кто слабее.<br><br>
+                        Помни: сила не в кулаках. Сила - в сердце, 
+                        которое готово защищать, прощать и любить."
+                    </div>
+                    <div class="quote">
+                        "Самый сильный тот, кто держит себя в руках"
+                    </div>
+                    <button class="action-button" id="backBtn">← Назад</button>
+                `;
+                content.innerHTML = story;
+                document.getElementById('backBtn').addEventListener('click', showMenu);
+            }
+
+            // ==================== 2. ТЕСТ ====================
+            function showTest() {
+                let step = 0;
+                let result = { type: '', scores: { a:0, b:0, c:0, d:0 } };
+                
+                const questions = [
+                    {
+                        q: "Как ты поступаешь в сложной ситуации?",
+                        opts: [
+                            { text: "🤔 Думаю, ищу решение", type: 'мудрец' },
+                            { text: "⚡ Действую сразу", type: 'воин' },
+                            { text: "🤝 Прошу совета", type: 'дипломат' },
+                            { text: "💪 Полагаюсь на силу", type: 'богатырь' }
+                        ]
+                    },
+                    {
+                        q: "Что для тебя главное?",
+                        opts: [
+                            { text: "👨‍👩‍👧 Семья", type: 'семьянин' },
+                            { text: "🤝 Друзья", type: 'товарищ' },
+                            { text: "🏆 Успех", type: 'лидер' },
+                            { text: "⚖️ Справедливость", type: 'рыцарь' }
+                        ]
+                    },
+                    {
+                        q: "Твой любимый фильм?",
+                        opts: [
+                            { text: "🎖️ Военный", type: 'патриот' },
+                            { text: "😄 Комедия", type: 'оптимист' },
+                            { text: "🔍 Детектив", type: 'аналитик' },
+                            { text: "🎭 Драма", type: 'философ' }
+                        ]
+                    },
+                    {
+                        q: "Как отдыхаешь?",
+                        opts: [
+                            { text: "🏔️ На природе", type: 'путешественник' },
+                            { text: "🏠 Дома", type: 'домосед' },
+                            { text: "🏋️ Спорт", type: 'спортсмен' },
+                            { text: "📚 Книги", type: 'интеллектуал' }
+                        ]
+                    }
+                ];
+                
+                function showQuestion() {
+                    if(step < questions.length) {
+                        let q = questions[step];
+                        let html = `
+                            <div class="question-text">${q.q}</div>
+                            <div class="options-container">
+                                ${q.opts.map(opt => `
+                                    <div class="option-card" data-type="${opt.type}">
+                                        ${opt.text}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: ${((step+1)/questions.length)*100}%"></div>
+                            </div>
+                        `;
+                        content.innerHTML = html;
+                        
+                        document.querySelectorAll('.option-card').forEach(card => {
+                            card.addEventListener('click', function() {
+                                result.type = this.dataset.type;
+                                step++;
+                                if(step < questions.length) {
+                                    showQuestion();
+                                } else {
+                                    showTestResult();
+                                }
+                            });
+                        });
+                    }
+                }
+                
+                function showTestResult() {
+                    const types = {
+                        мудрец: { 
+                            emoji: '🦉', 
+                            title: 'МУДРЕЦ',
+                            desc: 'Ты не спешишь с выводами. Сначала думаешь, потом делаешь. Люди ценят твой совет.'
+                        },
+                        воин: { 
+                            emoji: '⚔️', 
+                            title: 'ВОИН',
+                            desc: 'Ты всегда в движении. Не боишься трудностей и идёшь напролом к цели.'
+                        },
+                        дипломат: { 
+                            emoji: '🤝', 
+                            title: 'ДИПЛОМАТ',
+                            desc: 'Ты умеешь договариваться. Твоё оружие - слово и убеждение.'
+                        },
+                        богатырь: { 
+                            emoji: '💪', 
+                            title: 'БОГАТЫРЬ',
+                            desc: 'Твоя сила - в тебе самом. Ты надёжная опора для близких.'
+                        },
+                        семьянин: { 
+                            emoji: '👨‍👩‍👧', 
+                            title: 'СЕМЬЯНИН',
+                            desc: 'Для тебя нет ничего важнее родных. Ты - защитник своего дома.'
+                        },
+                        товарищ: { 
+                            emoji: '🤝', 
+                            title: 'ТОВАРИЩ',
+                            desc: 'Друзья знают - на тебя можно положиться. Ты верный и надёжный.'
+                        },
+                        лидер: { 
+                            emoji: '👑', 
+                            title: 'ЛИДЕР',
+                            desc: 'Ты рождён вести за собой. Люди идут за тобой.'
+                        },
+                        рыцарь: { 
+                            emoji: '🛡️', 
+                            title: 'РЫЦАРЬ',
+                            desc: 'Честь и справедливость для тебя не пустые слова.'
+                        },
+                        патриот: { 
+                            emoji: '🎖️', 
+                            title: 'ПАТРИОТ',
+                            desc: 'Ты любишь свою страну и готов её защищать.'
+                        },
+                        оптимист: { 
+                            emoji: '😊', 
+                            title: 'ОПТИМИСТ',
+                            desc: 'Ты видишь хорошее во всём. С тобой легко и радостно.'
+                        },
+                        аналитик: { 
+                            emoji: '🔍', 
+                            title: 'АНАЛИТИК',
+                            desc: 'Ты любишь раскладывать всё по полочкам. Твой ум - твоё оружие.'
+                        },
+                        философ: { 
+                            emoji: '📜', 
+                            title: 'ФИЛОСОФ',
+                            desc: 'Ты ищешь смысл во всём. С тобой интересно говорить.'
+                        },
+                        путешественник: { 
+                            emoji: '✈️', 
+                            title: 'ПУТЕШЕСТВЕННИК',
+                            desc: 'Мир - твой дом. Ты всегда открыт новому.'
+                        },
+                        домосед: { 
+                            emoji: '🏠', 
+                            title: 'ДОМОСЕД',
+                            desc: 'Ты ценишь уют и покой. Дом - твоя крепость.'
+                        },
+                        спортсмен: { 
+                            emoji: '🏋️', 
+                            title: 'СПОРТСМЕН',
+                            desc: 'В здоровом теле - здоровый дух. Ты всегда в форме.'
+                        },
+                        интеллектуал: { 
+                            emoji: '📚', 
+                            title: 'ИНТЕЛЛЕКТУАЛ',
+                            desc: 'Книги - твои лучшие друзья. Ты знаешь много интересного.'
+                        }
+                    };
+                    
+                    let final = types[result.type] || types.мудрец;
+                    
+                    content.innerHTML = `
+                        <div class="final-result">
+                            <div class="final-emoji">${final.emoji}</div>
+                            <div class="final-title">${final.title}</div>
+                            <div class="final-desc">${final.desc}</div>
+                            <button class="action-button" id="againBtn">🔄 Пройти ещё</button>
+                            <button class="action-button" id="backBtn">← В меню</button>
+                        </div>
+                    `;
+                    
+                    document.getElementById('againBtn').addEventListener('click', () => {
+                        step = 0;
+                        showTest();
+                    });
+                    document.getElementById('backBtn').addEventListener('click', showMenu);
+                }
+                
+                showQuestion();
+            }
+
+            // ==================== 3. ПРЕДСКАЗАНИЕ ====================
+            function showProphecy() {
+                let prophecies = [
+                    {
+                        emoji: '💰',
+                        text: 'В этом году тебя ждёт финансовая удача. Деньги придут оттуда, откуда не ждёшь.'
+                    },
+                    {
+                        emoji: '❤️',
+                        text: 'Сердце будет петь! Тебя ждёт большая любовь или укрепление现有 отношений.'
+                    },
+                    {
+                        emoji: '✈️',
+                        text: 'Горизонты расширяются. Тебя ждут путешествия и новые открытия.'
+                    },
+                    {
+                        emoji: '🏆',
+                        text: 'Успех уже близко! Ты достигнешь цели, к которой давно шёл.'
+                    },
+                    {
+                        emoji: '💪',
+                        text: 'Здоровье будет крепким. Организм скажет спасибо за заботу.'
+                    },
+                    {
+                        emoji: '🤝',
+                        text: 'Новые друзья и полезные знакомства. Ты встретишь нужных людей.'
+                    },
+                    {
+                        emoji: '🏠',
+                        text: 'В доме будет лад и уют. Семья станет ещё крепче.'
+                    },
+                    {
+                        emoji: '🎓',
+                        text: 'Новые знания принесут успех. Учёба или саморазвитие окупятся.'
+                    }
+                ];
+                
+                let random = prophecies[Math.floor(Math.random() * prophecies.length)];
+                
+                let html = `
+                    <div class="question-text">🔮 Твоё предсказание</div>
+                    <div style="text-align: center; font-size: 5rem; margin: 30px;">${random.emoji}</div>
+                    <div class="story-text">
+                        ${random.text}
+                    </div>
+                    <button class="action-button" id="againBtn">✨ Ещё</button>
+                    <button class="action-button" id="backBtn">← В меню</button>
+                `;
+                content.innerHTML = html;
+                
+                document.getElementById('againBtn').addEventListener('click', showProphecy);
+                document.getElementById('backBtn').addEventListener('click', showMenu);
+            }
+
+            // ==================== 4. ВОСПОМИНАНИЯ ====================
+            function showMemory() {
+                let memories = [
+                    {
+                        year: "1990-е",
+                        text: "Помнишь, как мы во дворе играли в казаки-разбойники? Весь день носились с деревянными автоматами. Мама звала домой, а мы всё не могли остановиться."
+                    },
+                    {
+                        year: "2000-е",
+                        text: "Первая любовь. Как ты носил её портфель и боялся признаться. А она улыбалась и краснела. Эх, школьные годы..."
+                    },
+                    {
+                        year: "2010-е",
+                        text: "Первая зарплата. Как ты был горд, что заработал сам. Купил родителям подарки и чувствовал себя взрослым."
+                    },
+                    {
+                        year: "Сегодня",
+                        text: "Ты уже сам - опора для других. Кто-то берёт с тебя пример. Ты стал тем, кем когда-то хотел стать."
+                    }
+                ];
+                
+                let html = `
+                    <div class="question-text">💭 Вспомни былое</div>
+                    ${memories.map(m => `
+                        <div class="memory-card">
+                            <div style="color: #ffd700; font-size: 1.3rem; margin-bottom: 10px;">${m.year}</div>
+                            <div style="color: white;">${m.text}</div>
+                        </div>
+                    `).join('')}
+                    <button class="action-button" id="backBtn">← В меню</button>
+                `;
+                content.innerHTML = html;
+                
+                document.getElementById('backBtn').addEventListener('click', showMenu);
+            }
+
+            // ==================== 5. СОВЕТЫ ====================
+            function showAdvice() {
+                let advices = [
+                    {
+                        who: "От деда",
+                        text: "Никогда не проходи мимо несправедливости. Даже если это не касается тебя. Твоё молчание - согласие."
+                    },
+                    {
+                        who: "От отца",
+                        text: "Дом там, где тебя ждут. Цени тех, кто любит тебя просто так, без условий."
+                    },
+                    {
+                        who: "От старшего брата",
+                        text: "Не бойся ошибаться. Бойся не пробовать. Опыт - это то, что остаётся с тобой навсегда."
+                    },
+                    {
+                        who: "От друга",
+                        text: "Держи слово. Если обещал - сделай. Люди запоминают не слова, а поступки."
+                    },
+                    {
+                        who: "От учителя",
+                        text: "Учись всю жизнь. Мир меняется, и тот, кто стоит на месте, отстаёт навсегда."
+                    }
+                ];
+                
+                let html = `
+                    <div class="question-text">💡 Мудрые советы</div>
+                    ${advices.map(a => `
+                        <div style="margin: 20px 0; padding: 15px; border-left: 3px solid #ffd700;">
+                            <div style="color: #ffd700; margin-bottom: 5px;">${a.who}</div>
+                            <div style="color: white; font-style: italic;">${a.text}</div>
+                        </div>
+                    `).join('')}
+                    <button class="action-button" id="backBtn">← В меню</button>
+                `;
+                content.innerHTML = html;
+                
+                document.getElementById('backBtn').addEventListener('click', showMenu);
+            }
+
+            // ==================== 6. ВИКТОРИНА ====================
+            function showQuiz() {
+                let step = 0;
+                let score = 0;
+                
+                const questions = [
+                    {
+                        q: "Какой полководец не проиграл ни одного сражения?",
+                        opts: ["А.В. Суворов", "М.И. Кутузов", "Г.К. Жуков", "Пётр I"],
+                        correct: 0,
+                        fact: "Суворов дал 60 сражений и все выиграл!"
+                    },
+                    {
+                        q: "Какое оружие называли 'Катюша'?",
+                        opts: ["Танк", "Самолёт", "Реактивный миномёт", "Пушка"],
+                        correct: 2,
+                        fact: "БМ-13 - так официально называлась 'Катюша'"
+                    },
+                    {
+                        q: "Какой город был столицей СССР во время войны?",
+                        opts: ["Москва", "Ленинград", "Куйбышев (Самара)", "Новосибирск"],
+                        correct: 2,
+                        fact: "В Куйбышев были эвакуированы правительство и дипкорпуса"
+                    },
+                    {
+                        q: "Кто водрузил знамя Победы над Рейхстагом?",
+                        opts: ["Егоров и Кантария", "Жуков и Рокоссовский", "Сталин и Василевский", "Брежнев и Гречко"],
+                        correct: 0,
+                        fact: "Это произошло 30 апреля 1945 года"
+                    }
+                ];
+                
+                function showQuestion() {
+                    if(step < questions.length) {
+                        let q = questions[step];
+                        let html = `
+                            <div class="question-text">${q.q}</div>
+                            <div class="options-container">
+                                ${q.opts.map((opt, i) => `
+                                    <div class="option-card" data-opt="${i}">
+                                        ${opt}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: ${((step+1)/questions.length)*100}%"></div>
+                            </div>
+                        `;
+                        content.innerHTML = html;
+                        
+                        document.querySelectorAll('.option-card').forEach(card => {
+                            card.addEventListener('click', function() {
+                                let answer = parseInt(this.dataset.opt);
+                                if(answer === q.correct) {
+                                    score++;
+                                    alert(`✅ Верно! ${q.fact}`);
+                                } else {
+                                    alert(`❌ Неверно. ${q.fact}`);
+                                }
+                                step++;
+                                if(step < questions.length) {
+                                    showQuestion();
+                                } else {
+                                    showQuizResult();
+                                }
+                            });
+                        });
+                    }
+                }
+                
+                function showQuizResult() {
+                    let emoji = score === questions.length ? "🏆" : score >= 3 ? "🎖️" : "📚";
+                    let text = score === questions.length ? "Ты настоящий знаток истории!" :
+                               score >= 3 ? "Очень хорошо! Почти всё знаешь." :
+                               score >= 2 ? "Неплохо, но есть куда расти." :
+                               "Стоит подтянуть историю, но это поправимо!";
+                    
+                    content.innerHTML = `
+                        <div class="final-result">
+                            <div class="final-emoji">${emoji}</div>
+                            <div class="final-title">${score}/${questions.length}</div>
+                            <div class="final-desc">${text}</div>
+                            <button class="action-button" id="againBtn">🔄 Ещё раз</button>
+                            <button class="action-button" id="backBtn">← В меню</button>
+                        </div>
+                    `;
+                    
+                    document.getElementById('againBtn').addEventListener('click', () => {
+                        step = 0;
+                        score = 0;
+                        showQuiz();
+                    });
+                    document.getElementById('backBtn').addEventListener('click', showMenu);
+                }
+                
+                showQuestion();
+            }
+
+            // ==================== 7. ТВОЙ ОБРАЗ ====================
+            function showCharacter() {
+                let html = `
+                    <div class="question-text">🎭 Твой архетип</div>
+                    <div style="text-align: center; margin: 30px;">
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                            <div class="option-card" data-type="warrior">⚔️ Воин</div>
+                            <div class="option-card" data-type="guard">🛡️ Защитник</div>
+                            <div class="option-card" data-type="sage">🦉 Мудрец</div>
+                            <div class="option-card" data-type="leader">👑 Лидер</div>
+                            <div class="option-card" data-type="friend">🤝 Друг</div>
+                            <div class="option-card" data-type="knight">🏇 Рыцарь</div>
+                            <div class="option-card" data-type="hero">⭐ Герой</div>
+                            <div class="option-card" data-type="father">👨 Отец</div>
+                            <div class="option-card" data-type="son">👦 Сын</div>
+                        </div>
+                    </div>
+                `;
+                content.innerHTML = html;
+                
+                const types = {
+                    warrior: { 
+                        emoji: '⚔️', 
+                        title: 'ВОИН',
+                        desc: 'Ты рождён для побед. Преодолеваешь любые преграды и ведёшь за собой.'
+                    },
+                    guard: { 
+                        emoji: '🛡️', 
+                        title: 'ЗАЩИТНИК',
+                        desc: 'Ты - надёжная стена для своих близких. Никто не пройдёт, пока ты рядом.'
+                    },
+                    sage: { 
+                        emoji: '🦉', 
+                        title: 'МУДРЕЦ',
+                        desc: 'Ты видишь глубже других. Твои советы бесценны, а слова весят много.'
+                    },
+                    leader: { 
+                        emoji: '👑', 
+                        title: 'ЛИДЕР',
+                        desc: 'Ты ведёшь за собой. Люди верят тебе и готовы идти за тобой хоть на край света.'
+                    },
+                    friend: { 
+                        emoji: '🤝', 
+                        title: 'ДРУГ',
+                        desc: 'Ты - тот, на кого можно положиться. Верный, честный, настоящий.'
+                    },
+                    knight: { 
+                        emoji: '🏇', 
+                        title: 'РЫЦАРЬ',
+                        desc: 'Честь и достоинство - твой кодекс. Ты никогда не предашь своих идеалов.'
+                    },
+                    hero: { 
+                        emoji: '⭐', 
+                        title: 'ГЕРОЙ',
+                        desc: 'В трудную минуту ты проявляешь себя. Там, где другие отступают, ты идёшь вперёд.'
+                    },
+                    father: { 
+                        emoji: '👨', 
+                        title: 'ОТЕЦ',
+                        desc: 'Ты - опора и пример. На тебя равняются, тебя уважают, тебя любят.'
+                    },
+                    son: { 
+                        emoji: '👦', 
+                        title: 'СЫН',
+                        desc: 'Ты несешь память рода. В тебе - продолжение традиций и надежды семьи.'
+                    }
+                };
+                
+                document.querySelectorAll('.option-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        let type = this.dataset.type;
+                        let final = types[type];
+                        
+                        content.innerHTML = `
+                            <div class="final-result">
+                                <div class="final-emoji">${final.emoji}</div>
+                                <div class="final-title">${final.title}</div>
+                                <div class="final-desc">${final.desc}</div>
+                                <button class="action-button" id="backBtn">← В меню</button>
+                            </div>
+                        `;
+                        document.getElementById('backBtn').addEventListener('click', showMenu);
+                    });
+                });
+            }
+
+            // ==================== 8. ПОЖЕЛАНИЕ ====================
+            function showWish() {
+                let wishes = [
+                    "Пусть каждый день начинается с улыбки, а заканчивается победой!",
+                    "Желаю, чтобы рядом были только верные люди, а в сердце жила уверенность!",
+                    "Пусть сила будет в руках, мудрость - в голове, а доброта - в сердце!",
+                    "Желаю покорять вершины, которые сам себе наметишь!",
+                    "Пусть дома ждут, на работе ценят, а друзья уважают!",
+                    "Желаю быть опорой для близких и чувствовать их поддерку!",
+                    "Пусть здоровье будет крепким, а нервы - стальными!",
+                    "Желаю, чтобы все преграды превращались в новые возможности!"
+                ];
+                
+                let random = wishes[Math.floor(Math.random() * wishes.length)];
+                
+                let html = `
+                    <div class="question-text">✨ Персональное пожелание</div>
+                    <div style="text-align: center; font-size: 3rem; margin: 20px;">🎖️</div>
+                    <div class="story-text">
+                        ${random}
+                    </div>
+                    <button class="action-button" id="againBtn">✨ Ещё</button>
+                    <button class="action-button" id="backBtn">← В меню</button>
+                `;
+                content.innerHTML = html;
+                
+                document.getElementById('againBtn').addEventListener('click', showWish);
+                document.getElementById('backBtn').addEventListener('click', showMenu);
+            }
+
+            // ==================== МЕНЮ ====================
+            function showMenu() {
+                let html = `
+                    <div class="question-text">🎮 Выбери формат</div>
+                    <div class="menu-grid">
+                        ${formats.map(f => `
+                            <div class="menu-card" data-id="${f.id}">
+                                <div class="menu-emoji">${f.emoji}</div>
+                                <div class="menu-title">${f.title}</div>
+                                <div class="menu-desc">${f.desc}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                content.innerHTML = html;
+                
+                document.querySelectorAll('.menu-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        let id = card.dataset.id;
+                        switch(id) {
+                            case 'story': showStory(); break;
+                            case 'test': showTest(); break;
+                            case 'prophecy': showProphecy(); break;
+                            case 'memory': showMemory(); break;
+                            case 'advice': showAdvice(); break;
+                            case 'quiz': showQuiz(); break;
+                            case 'character': showCharacter(); break;
+                            case 'wish': showWish(); break;
+                        }
+                    });
+                });
+            }
+
+            // Старт
+            showMenu();
+
+            document.addEventListener('touchstart', () => { 
+                if(music.paused) music.play().catch(()=>{}); 
+            }, { once: true });
+        })();
+    </script>
+</body>
+</html>
